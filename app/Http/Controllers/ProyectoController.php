@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class ProyectoController extends Controller
 {
-    // Simulación de datos (deberían estar en DB)
+    // Simulación de datos
     private $usuarios = [
         ['id' => 1, 'nombre' => 'Ana López', 'rol' => 'Desarrollador'],
         ['id' => 2, 'nombre' => 'Luis Pérez', 'rol' => 'Diseñador'],
@@ -41,7 +41,12 @@ class ProyectoController extends Controller
 
     public function guardar(Request $request)
     {
-        // Aquí solo simula la creación y redirige
+        // Aquí realiza la validacion al formulario, simula la creación y redirige
+        $request->validate([
+            'nombre' => 'required|min:3',
+            'colaboradores' => 'required|array|min:1'
+        ]);
+
         $nombre = $request->input('nombre');
         $colaboradores = $request->input('colaboradores', []); // array de ids usuario
 

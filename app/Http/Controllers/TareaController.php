@@ -31,6 +31,13 @@ class TareaController extends Controller
 
     public function guardar(Request $request)
     {
+        $request->validate([
+            'titulo' => 'required|min:3',
+            'proyecto_id' => 'required|numeric',
+            'usuario_id' => 'required|numeric',
+            'estado' => 'required'
+        ]);
+
         $titulo = $request->input('titulo');
         $proyecto_id = $request->input('proyecto_id');
         $usuario_id = $request->input('usuario_id');

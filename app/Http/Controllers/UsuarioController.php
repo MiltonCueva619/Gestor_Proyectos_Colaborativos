@@ -22,6 +22,12 @@ class UsuarioController extends Controller
 
     public function guardar(Request $request)
     {
+        $request->validate([
+            'nombre' => 'required|min:3',
+            'rol' => 'required'
+        ]);
+
         return redirect('/usuarios')->with('mensaje', 'Usuario agregado!');
+
     }
 }
